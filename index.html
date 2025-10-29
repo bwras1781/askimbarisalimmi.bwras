@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Barışalım mı? 💕</title>
+  <style>
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    body {
+      text-align: center;
+      font-family: "Comic Sans MS", cursive;
+      background: linear-gradient(135deg, #ffd6e0, #fff0f6);
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 32px;
+      margin-bottom: 30px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 10px 30px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    #yes {
+      background-color: #ff66b2;
+      color: white;
+    }
+
+    #yes:hover {
+      background-color: #ff3385;
+      transform: scale(1.1);
+    }
+
+    #no {
+      background-color: #ff9999;
+      color: white;
+    }
+
+    #cute {
+      font-size: 100px;
+      animation: float 3s ease-in-out infinite;
+      margin-top: 20px;
+    }
+
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ffb3d9;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Seni Üzdüğüm İçin Özür Dilerim 💗<br>Barışalım Mı?</h1>
+  <div class="buttons">
+    <button id="yes">Evet 💖</button>
+    <button id="no">Hayır 💔</button>
+  </div>
+  <div id="cute">🐻💞</div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const yes = document.getElementById("yes");
+    const no = document.getElementById("no");
+    const hearts = document.getElementById("hearts");
+
+    yes.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1>Barıştık 💖</h1>
+        <p style="font-size:24px;color:#ff4da6;">Seni çok seviyorum 💕</p>
+        <p style="font-size:22px;">Artık mutluyuz DİMİ DİMİ DİMİ DİMİ 😍</p>
+        <div style="font-size:100px;margin-top:20px;">🐻💞</div>
+      `;
+    });
+
+    no.addEventListener("mouseover", () => {
+      no.style.position = "absolute";
+      no.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      no.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    });
+
+    // Kalp animasyonu oluştur
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+      hearts.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
