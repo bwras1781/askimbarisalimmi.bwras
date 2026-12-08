@@ -2,18 +2,23 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <title>Barışalım mı? 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barışalım mı? 🖤🤍</title>
   <style>
     @keyframes float {
-      0% { transform: translateY(0px); }
+      0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
-      100% { transform: translateY(0px); }
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
       text-align: center;
-      font-family: "Comic Sans MS", cursive;
-      background: linear-gradient(135deg, #ffd6e0, #fff0f6);
+      font-family: "Comic Sans MS", "Segoe UI", cursive, sans-serif;
+      background: linear-gradient(135deg, #141416, #26262b);
+      color: #f4f4f5;
       margin: 0;
       height: 100vh;
       display: flex;
@@ -21,82 +26,104 @@
       justify-content: center;
       align-items: center;
       overflow: hidden;
+      user-select: none;
+    }
+
+    #content {
+      z-index: 1;
+      padding: 20px;
+      max-width: 90%;
     }
 
     h1 {
-      color: #ff4d88;
+      color: #ffffff;
       font-size: 32px;
       margin-bottom: 30px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
       animation: float 3s ease-in-out infinite;
     }
 
     .buttons {
       margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     button {
+      font-family: inherit;
       font-size: 20px;
-      padding: 10px 30px;
-      margin: 0 10px;
-      border: none;
+      padding: 12px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 12px;
       cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
     }
 
     #yes {
-      background-color: #ff66b2;
-      color: white;
+      background-color: #ffffff;
+      color: #18181b;
+      font-weight: bold;
+      z-index: 2;
     }
 
     #yes:hover {
-      background-color: #ff3385;
-      transform: scale(1.1);
+      background-color: #e4e4e7;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
     }
 
     #no {
-      background-color: #ff9999;
-      color: white;
+      background-color: #3f3f46;
+      color: #e4e4e7;
+      z-index: 3;
+    }
+
+    #no:hover {
+      background-color: #52525b;
     }
 
     #cute {
-      font-size: 100px;
+      font-size: 90px;
       animation: float 3s ease-in-out infinite;
-      margin-top: 20px;
+      margin-top: 30px;
     }
 
     .hearts {
-      position: absolute;
+      position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       overflow: hidden;
-      z-index: -1;
+      z-index: 0;
     }
 
     .heart {
       position: absolute;
-      color: #ffb3d9;
-      font-size: 20px;
-      animation: fall 5s linear infinite;
+      top: -30px;
+      animation: fall 5s linear forwards;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
     }
 
     @keyframes fall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
   </style>
 </head>
 <body>
-  <h1>Seni Üzdüğüm İçin Özür Dilerim 💗<br>Barışalım Mı?</h1>
-  <div class="buttons">
-    <button id="yes">Evet 💖</button>
-    <button id="no">Hayır 💔</button>
+  <div id="content">
+    <h1>Seni Üzdüğüm İçin Özür Dilerim 🖤<br>Barışalım Mı?</h1>
+    <div class="buttons">
+      <button id="yes">Evet 🤍</button>
+      <button id="no">Hayır 🖤</button>
+    </div>
+    <div id="cute">🐻💞</div>
   </div>
-  <div id="cute">🐻💞</div>
 
   <div class="hearts" id="hearts"></div>
 
@@ -104,35 +131,62 @@
     const yes = document.getElementById("yes");
     const no = document.getElementById("no");
     const hearts = document.getElementById("hearts");
+    const content = document.getElementById("content");
+
+    let yesScale = 1;
+    let noScale = 1;
+
+    function updateButtonScales() {
+      yes.style.transform = `scale(${yesScale})`;
+      no.style.transform = `scale(${noScale})`;
+    }
+
+    function moveNoButton(e) {
+      if (e) e.preventDefault();
+
+      // Boyutları küçült ve büyüt
+      noScale = Math.max(0.35, noScale - 0.12);
+      yesScale = Math.min(2.6, yesScale + 0.15);
+      updateButtonScales();
+
+      // Küçülmüş haline göre güvenli sınırları hesapla
+      const currentWidth = no.offsetWidth * noScale;
+      const currentHeight = no.offsetHeight * noScale;
+      const maxX = window.innerWidth - currentWidth - 20;
+      const maxY = window.innerHeight - currentHeight - 20;
+
+      no.style.position = "fixed";
+      no.style.left = Math.max(10, Math.random() * Math.max(10, maxX)) + "px";
+      no.style.top = Math.max(10, Math.random() * Math.max(10, maxY)) + "px";
+    }
+
+    no.addEventListener("mouseover", moveNoButton);
+    no.addEventListener("touchstart", moveNoButton);
 
     yes.addEventListener("click", () => {
-      document.body.innerHTML = `
-        <h1>Barıştık 💖</h1>
-        <p style="font-size:24px;color:#ff4da6;">Seni çok seviyorum 💕</p>
-        <p style="font-size:22px;">Artık mutluyuz DİMİ DİMİ DİMİ DİMİ 😍</p>
-        <div style="font-size:100px;margin-top:20px;">🐻💞</div>
+      content.innerHTML = `
+        <h1>Barıştık 🤍🖤</h1>
+        <p style="font-size:24px;color:#f4f4f5;">Seni çok seviyorum 💕</p>
+        <p style="font-size:22px;color:#d4d4d8;">Artık mutluyuz DİMİ DİMİ DİMİ DİMİ 😍</p>
+        <div style="font-size:100px;margin-top:20px;animation: float 2s ease-in-out infinite;">🐻💞</div>
       `;
+      setInterval(createHeart, 150);
     });
 
-    no.addEventListener("mouseover", () => {
-      no.style.position = "absolute";
-      no.style.left = Math.random() * (window.innerWidth - 100) + "px";
-      no.style.top = Math.random() * (window.innerHeight - 50) + "px";
-    });
-
-    // Kalp animasyonu oluştur
     function createHeart() {
       const heart = document.createElement("div");
       heart.classList.add("heart");
-      heart.textContent = "💗";
+      const emojis = ["🖤", "🤍"];
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
       heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = Math.random() * 20 + 10 + "px";
-      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+      heart.style.fontSize = Math.random() * 20 + 14 + "px";
+      const duration = Math.random() * 3 + 3;
+      heart.style.animationDuration = duration + "s";
       hearts.appendChild(heart);
 
       setTimeout(() => {
         heart.remove();
-      }, 5000);
+      }, duration * 1000);
     }
 
     setInterval(createHeart, 300);
